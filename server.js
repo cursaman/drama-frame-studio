@@ -24,7 +24,7 @@ function extractText(result) { return (result.output || []).flatMap(x => x.conte
 async function openai(key, endpoint, payload) {
   const response = await fetch(`https://api.openai.com/v1/${endpoint}`, {method:'POST',headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(180000)});
   const result = await response.json();
-  if (!response.ok) throw new Error(result.error?.message || `API 오류 ${response.status}`);
+  if (!response.ok) throw new Error(response.status===401?'API 키 인증에 실패했습니다. 키를 확인하세요.':response.status===429?'API 사용 한도에 도달했습니다. 계정 한도를 확인하세요.':`API 요청에 실패했습니다 (${response.status}).`);
   return result;
 }
 function checkKey(key) { if (!/^sk-[A-Za-z0-9_-]{10,}$/.test(clean(key))) throw new Error('유효한 OpenAI API 키를 입력하세요.'); return clean(key); }
