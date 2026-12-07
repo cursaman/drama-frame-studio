@@ -27,7 +27,7 @@ export function makeFiftiesRestartDemo() {
     ['첫 낭독회','조명이 켜진 서점','동네 사람들이 작은 낭독회에 모인다. 서연이 떨리는 목소리로 첫 문장을 읽는다.','긴장과 희망',['c-seoyeon','c-jaeho','c-mina']],
     ['다시 열린 아침','서점 앞 거리','서연이 열린 서점 문 앞에서 새 아침을 맞는다. 창가에 손글씨로 쓴 오늘도 시작이라는 문구가 놓여 있다.','새 출발과 여운',['c-seoyeon']]
   ];
-  const scenes=beats.map(([title,location,description,mood,cast],i)=>({id:`fifties-s${i+1}`,title,location,description,mood,characters:cast,prompt:`Korean slice-of-life drama still, ${location}, ${description}, warm natural light, cinematic 16:9, consistent middle-aged Korean characters`,image:null,status:'데모 대기'}));
+  const scenes=beats.map(([title,location,description,mood,cast],i)=>({id:`fifties-s${i+1}`,title,location,description,mood,characters:cast,prompt:`Korean slice-of-life drama still, ${location}, ${description}, warm natural light, cinematic 16:9, consistent middle-aged Korean characters`,image:`/photos/scene-${String(i+1).padStart(2,'0')}.png`,status:'AI 실사풍'}));
   return {...project,synopsis:'54세 서연은 익숙했던 직장을 떠나 오래 비어 있던 동네 서점을 다시 연다. 자금과 자신감이 부족해 흔들리지만, 오래된 친구들과 이웃의 도움으로 책과 사람이 모이는 공간을 만든다. 첫 낭독회가 열리는 밤, 서연은 새로운 삶이 늦지 않았음을 깨닫는다.',characters,scenes};
 }
 export function makeDemoImage(project, scene, index=0) {
