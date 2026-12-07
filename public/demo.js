@@ -12,6 +12,24 @@ export function makeDemoPlan(project) {
   const partner = {id:'demo-c2',name:'상대 인물',role:'갈등과 변화의 계기',appearance:'갈색 머리, 밝은 재킷, 단호한 표정'};
   return {...project,synopsis:`데모 기획: ${project.topic} 이 이야기를 바탕으로 시각적 흐름을 살펴보는 가상 장면 구성입니다.`,characters:[lead,partner],scenes:Array.from({length:count},(_,i)=>({id:`demo-s${i+1}`,title:names[i],location:places[i%places.length],description:`${project.topic} — ${names[i]} 장면. 두 인물의 감정과 주변 공간을 보여준다.`,mood:i<count/2?'기대와 긴장':'갈등과 여운',characters:i===0?[lead.id]:[lead.id,partner.id],prompt:`Cinematic ${project.genre} scene, ${places[i%places.length]}, ${project.tone||'dramatic mood'}, ${project.style||'film still'}`,image:null,status:'데모 대기'}))};
 }
+export function makeFiftiesRestartDemo() {
+  const project={title:'50대, 다시 시작',topic:'54세 서연이 오랜 직장 생활을 마친 뒤 동네의 빈 서점을 다시 열며 자신만의 삶을 찾아간다.',genre:'드라마',tone:'따뜻하고 현실적인 희망',style:'한국 드라마풍 영화 스틸, 자연광, 차분한 색감',sceneCount:6};
+  const characters=[
+    {id:'c-seoyeon',name:'김서연',age:54,role:'주인공 · 전직 회계 담당자',appearance:'54세 한국 여성, 어깨까지 오는 검은 머리에 약간의 새치, 베이지색 코트, 담담한 눈빛'},
+    {id:'c-jaeho',name:'박재호',age:57,role:'동네 목수 · 서점 수리를 돕는 친구',appearance:'57세 한국 남성, 짧은 회색 머리, 남색 작업 재킷, 따뜻한 표정'},
+    {id:'c-mina',name:'이민아',age:52,role:'서연의 오랜 친구 · 현실적인 조언자',appearance:'52세 한국 여성, 짧은 갈색 머리, 짙은 녹색 재킷, 활기찬 표정'}
+  ];
+  const beats=[
+    ['퇴근길의 결심','비 내리는 버스 정류장','서연이 퇴사 서류가 든 봉투를 안고 텅 빈 거리의 작은 서점을 바라본다.','불안과 결심',['c-seoyeon']],
+    ['먼지 쌓인 서점','오래된 동네 서점','서연이 낡은 서점의 문을 열고 먼지 사이로 들어오는 아침 햇살을 마주한다.','두려움 속 기대',['c-seoyeon']],
+    ['함께 만드는 공간','서점 내부','재호가 책장을 고치고 서연이 책을 정리한다. 두 사람 사이에 오랜 우정의 온기가 흐른다.','협력과 온기',['c-seoyeon','c-jaeho']],
+    ['현실의 벽','늦은 밤 서점','손님이 없는 서점에서 서연이 영수증을 펼쳐 놓고 고민한다. 민아가 조용히 옆자리에 앉는다.','좌절과 위로',['c-seoyeon','c-mina']],
+    ['첫 낭독회','조명이 켜진 서점','동네 사람들이 작은 낭독회에 모인다. 서연이 떨리는 목소리로 첫 문장을 읽는다.','긴장과 희망',['c-seoyeon','c-jaeho','c-mina']],
+    ['다시 열린 아침','서점 앞 거리','서연이 열린 서점 문 앞에서 새 아침을 맞는다. 창가에 손글씨로 쓴 오늘도 시작이라는 문구가 놓여 있다.','새 출발과 여운',['c-seoyeon']]
+  ];
+  const scenes=beats.map(([title,location,description,mood,cast],i)=>({id:`fifties-s${i+1}`,title,location,description,mood,characters:cast,prompt:`Korean slice-of-life drama still, ${location}, ${description}, warm natural light, cinematic 16:9, consistent middle-aged Korean characters`,image:null,status:'데모 대기'}));
+  return {...project,synopsis:'54세 서연은 익숙했던 직장을 떠나 오래 비어 있던 동네 서점을 다시 연다. 자금과 자신감이 부족해 흔들리지만, 오래된 친구들과 이웃의 도움으로 책과 사람이 모이는 공간을 만든다. 첫 낭독회가 열리는 밤, 서연은 새로운 삶이 늦지 않았음을 깨닫는다.',characters,scenes};
+}
 export function makeDemoImage(project, scene, index=0) {
   const [dark,mid,light] = palettes[index%palettes.length];
   const seed = (index%4)*34;
