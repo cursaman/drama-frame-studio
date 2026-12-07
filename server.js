@@ -9,7 +9,7 @@ const dataDir = path.join(root, 'data');
 const projectFile = path.join(dataDir, 'project.json');
 const assetsDir = path.join(dataDir, 'images');
 const port = Number(process.env.PORT || 4317);
-const mime = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'};
+const mime = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.txt':'text/plain; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'};
 const json = (res, status, body) => { res.writeHead(status, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}); res.end(JSON.stringify(body)); };
 const readBody = async req => { let body=''; for await (const chunk of req) { body += chunk; if (body.length > 1_000_000) throw new Error('입력 용량이 너무 큽니다.'); } return JSON.parse(body || '{}'); };
 const load = async () => { try { return JSON.parse(await fs.readFile(projectFile,'utf8')); } catch (e) { if (e.code === 'ENOENT') return null; throw e; } };
@@ -56,10 +56,10 @@ async function route(req,res) {
       const name=path.basename(url.pathname); if (!/^[a-f0-9-]+\.png$/i.test(name)) return json(res,404,{error:'파일 없음'});
       const b=await fs.readFile(path.join(assetsDir,name)); res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'no-store'}); return res.end(b);
     }
-    if (req.method === 'GET' && /^\/photos\/scene-0[1-6]\.png$/.test(url.pathname)) {
+    if (req.method === 'GET' && /^\/photos\/(?:scene-0[1-6]|book-(?:0[1-9]|1[0-8]))\.png$/.test(url.pathname)) {
       const b=await fs.readFile(path.join(root,'public',url.pathname.slice(1))); res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'public, max-age=3600'}); return res.end(b);
     }
-    if (req.method === 'GET' && ['/', '/app.js','/style.css','/demo.js'].includes(url.pathname)) {
+    if (req.method === 'GET' && ['/', '/app.js','/style.css','/demo.js','/kling-prompts-3min.txt'].includes(url.pathname)) {
       const name=url.pathname==='/'?'index.html':url.pathname.slice(1); const b=await fs.readFile(path.join(root,'public',name)); res.writeHead(200,{'Content-Type':mime[path.extname(name)]}); return res.end(b);
     }
     return json(res,404,{error:'경로 없음'});

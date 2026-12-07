@@ -5,7 +5,7 @@ const palettes = [
   ['#1c2834','#556478','#c8a18c'],['#263333','#658179','#e1c29b']
 ];
 export function makeDemoPlan(project) {
-  const count = Math.min(12, Math.max(3, Number(project.sceneCount) || 6));
+  const count = Math.min(18, Math.max(3, Number(project.sceneCount) || 6));
   const names = ['도입','첫 만남','뜻밖의 단서','갈등의 시작','선택의 순간','새로운 전개','숨겨진 진실','흔들리는 관계','결정적인 만남','마지막 대화','전환점','다음 이야기'];
   const places = ['도시의 거리','오래된 역','작은 카페','골목길','실내 복도','옥상'];
   const lead = {id:'demo-c1',name:'주인공',role:'이야기의 중심',appearance:'검은 머리, 짙은 코트, 차분한 표정'};
@@ -29,6 +29,56 @@ export function makeFiftiesRestartDemo() {
   ];
   const scenes=beats.map(([title,location,description,mood,cast],i)=>({id:`fifties-s${i+1}`,title,location,description,mood,characters:cast,prompt:`Korean slice-of-life drama still, ${location}, ${description}, warm natural light, cinematic 16:9, consistent middle-aged Korean characters`,image:`/photos/scene-${String(i+1).padStart(2,'0')}.png`,status:'AI 실사풍'}));
   return {...project,synopsis:'54세 서연은 익숙했던 직장을 떠나 오래 비어 있던 동네 서점을 다시 연다. 자금과 자신감이 부족해 흔들리지만, 오래된 친구들과 이웃의 도움으로 책과 사람이 모이는 공간을 만든다. 첫 낭독회가 열리는 밤, 서연은 새로운 삶이 늦지 않았음을 깨닫는다.',characters,scenes};
+}
+export function makeBookstoreDaughterDemo() {
+  const project={title:'엄마의 서점을 팔겠다는 딸',topic:'서점을 팔려는 딸과 지키려는 엄마가 돌아가신 아버지의 편지를 통해 서로의 진심을 알게 된다.',genre:'드라마',tone:'현실적인 가족 갈등과 따뜻한 화해',style:'한국 가족 드라마 실사 영화 스틸, 자연광',sceneCount:18,durationSeconds:180};
+  const characters=[
+    {id:'book-mother',name:'김서연',role:'54세 엄마 · 서점 주인',appearance:'어깨까지 오는 검은 머리에 약간의 새치, 베이지색 카디건과 크림색 블라우스'},
+    {id:'book-daughter',name:'김지윤',role:'30세 딸 · 현실적인 직장인',appearance:'단정한 검은 단발, 남색 재킷, 단호하지만 흔들리는 눈빛'},
+    {id:'book-father',name:'김도현',role:'세상을 떠난 아버지 · 회상 속 인물',appearance:'50대 한국 남성, 짧은 검은 머리, 소박한 셔츠'}
+  ];
+  const beats=[
+    ['매각 통보','저녁의 서점','딸이 엄마에게 서점을 이번 주까지 정리하자고 말하며 매각 서류를 내민다.','갈등',['book-mother','book-daughter'],'The daughter slowly slides the envelope across the counter; the mother freezes, then looks up in disbelief. Slow push-in, subtle breathing and blinking.'],
+    ['서류 앞의 침묵','서점 카운터','엄마는 매각 서류를 바라보고 딸은 답을 기다린다.','긴장',['book-mother','book-daughter'],'The daughter taps the envelope once; the mother lowers her gaze to it. Locked camera, natural micro-expressions.'],
+    ['홀로 남은 엄마','밤의 서점','딸이 떠난 뒤 엄마가 불 꺼진 서점에 홀로 남는다.','상실',['book-mother'],'The daughter exits out of frame; mother rests one hand on the wooden counter as the room grows quiet. Gentle pullback.'],
+    ['함께였던 날','과거의 서점','엄마는 남편과 함께 처음 책장을 채우던 날을 떠올린다.','그리움',['book-mother','book-father'],'Warm memory: the couple place books on a shelf and exchange a small smile. Slow lateral camera move.'],
+    ['밀린 청구서','서점 카운터','엄마가 밀린 청구서와 임대료 고지서를 펼친다.','현실적인 압박',['book-mother'],'Close-up of hands sorting unpaid bills, then stopping over the sale papers. No readable writing.'],
+    ['먼지 속 책','오래된 책장','엄마가 책장을 정리하다 뒤쪽에 숨겨진 낡은 파란 책을 발견한다.','발견',['book-mother'],'Mother reaches behind dusty books and carefully pulls out a blue clothbound book; dust floats in daylight.'],
+    ['책 속 봉투','서점 창가','엄마가 책을 펼치자 안쪽에서 오래된 봉투가 떨어진다.','의문',['book-mother'],'A plain aged envelope slips from the book onto the table; mother reaches for it slowly. Close-up, gentle camera tilt.'],
+    ['남편의 필체','서점 테이블','엄마가 봉투를 열고 남편이 남긴 편지를 발견한다.','충격',['book-mother'],'Mother unfolds an old handwritten letter; focus shifts from paper to her eyes. Writing remains unreadable.'],
+    ['그의 약속','편지의 기억','남편이 딸에게 이 서점은 언제든 돌아올 수 있는 자리라고 남겼음을 엄마가 깨닫는다.','애틋함',['book-mother','book-father'],'Memory of the father leaving a letter inside the blue book, then gently closing it. Slow close-up.'],
+    ['엄마의 눈물','서점 테이블','편지를 읽은 엄마가 오래 참았던 눈물을 흘린다.','그리움',['book-mother'],'One tear rolls down mother’s cheek as she holds the letter, small inhale, still camera.'],
+    ['딸의 전화','회사 복도','딸은 서점 매각 전화를 받으려다 엄마의 부재중 전화를 본다.','망설임',['book-daughter'],'Daughter stops in a quiet office corridor, looks at her phone, hesitates before calling back. No legible screen.'],
+    ['다시 마주하다','서점 입구','딸이 서점으로 돌아오고 엄마가 조용히 편지를 내민다.','긴장과 기대',['book-mother','book-daughter'],'Daughter enters bookstore; mother extends a folded letter without speaking. Gentle handheld camera.'],
+    ['편지를 읽는 딸','서점 창가','딸이 아버지의 편지를 읽으며 표정이 무너진다.','깨달음',['book-daughter'],'Daughter reads the letter, eyes soften, hands tremble slightly. Slow push-in, no legible writing.'],
+    ['어린 날의 기억','과거의 서점','딸은 어린 시절 아버지가 함께 책을 읽어 주던 시간을 떠올린다.','따뜻한 회상',['book-daughter','book-father'],'Soft nostalgic memory of father reading beside his young daughter in the bookstore. Subtle page turn and sunlight.'],
+    ['숨겼던 진심','서점 중앙','딸은 가게가 아니라 엄마가 혼자 버티는 일이 걱정됐다고 털어놓는다.','진심',['book-mother','book-daughter'],'Daughter speaks softly with lowered guard; mother listens, then steps closer. Natural restrained gestures.'],
+    ['함께할 방법','서점 카운터','모녀가 매각 서류를 덮고 서점 운영 계획을 함께 적는다.','전환',['book-mother','book-daughter'],'The two close the sale folder and begin sketching a simple plan together at the counter. Slow overhead move, no legible writing.'],
+    ['다시 켠 불','서점 내부','모녀가 함께 책을 정리하고 서점의 불을 다시 켠다.','희망',['book-mother','book-daughter'],'Mother and daughter arrange books side by side; daughter switches on warm bookstore lights. Gentle wide shot.'],
+    ['서점의 새 아침','서점 앞','다음 날 엄마와 딸이 나란히 문을 열고 손님을 맞는다.','화해와 새 시작',['book-mother','book-daughter'],'Morning sunlight; mother and daughter open the bookstore door together and exchange a hopeful smile. Slow pullback.']
+  ];
+  const lines=[
+    '지윤: 엄마, 이번 주까지만 정리해요.',
+    '서연: 네 아빠가 지킨 서점이야.',
+    '내레이션: 딸이 떠난 뒤, 서점엔 침묵만 남았다.',
+    '도현: 언젠가 이곳이 우리 아이의 집이 될 거야.',
+    '내레이션: 하지만 현실은 기다려 주지 않았다.',
+    '서연: 이 책이 아직 여기 있었네.',
+    '내레이션: 책장 뒤에서 오래된 봉투가 떨어졌다.',
+    '서연: 당신 글씨잖아...',
+    '도현: 지윤아, 힘들 때는 언제든 이곳으로 돌아오렴.',
+    '내레이션: 서연은 그제야 남편의 마음을 알았다.',
+    '지윤: 엄마는 왜 전화를...',
+    '서연: 네 아빠가 남긴 거야. 읽어 봐.',
+    '지윤: 아빠가... 나한테?',
+    '도현: 책은 다시 펼치면 언제든 이어지는 거야.',
+    '지윤: 전 가게보다 엄마가 걱정됐어요.',
+    '서연: 그럼 우리, 함께 방법을 찾아볼까?',
+    '내레이션: 두 사람은 서점의 불을 다시 켰다.',
+    '지윤: 엄마, 오늘은 제가 문 열게요.'
+  ];
+  const scenes=beats.map(([title,location,description,mood,cast,videoPrompt],i)=>({id:`book-s${i+1}`,title,location,description,mood,characters:cast,prompt:`Photorealistic Korean family drama, ${location}, ${description}, cinematic 16:9, consistent characters, no text`,videoPrompt:`Image-to-video. Use the supplied storyboard image as the first frame. 10 seconds, 16:9. Preserve character faces, clothes, setting, and lighting. Restrained realistic motion; no morphing, new people, new objects, text, logos, or subtitles. ${videoPrompt}`,voiceover:lines[i],durationSeconds:10,image:`/photos/book-${String(i+1).padStart(2,'0')}.png`,status:'AI 실사풍'}));
+  return {...project,synopsis:'서점을 팔아 엄마의 짐을 덜어 주려는 딸과 남편과의 추억이 담긴 서점을 지키려는 엄마. 오래된 책 속에서 발견한 아버지의 편지가 두 사람이 숨겨 온 진심을 드러낸다. 모녀는 매각 대신 함께 서점을 새롭게 열기로 한다.',characters,scenes};
 }
 export function makeDemoImage(project, scene, index=0) {
   const [dark,mid,light] = palettes[index%palettes.length];
