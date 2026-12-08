@@ -44,7 +44,7 @@ export function makeBookstoreDaughterDemo() {
     ['함께였던 날','과거의 서점','엄마는 남편과 함께 처음 책장을 채우던 날을 떠올린다.','그리움',['book-mother','book-father'],'Warm memory: the couple place books on a shelf and exchange a small smile. Slow lateral camera move.'],
     ['밀린 청구서','서점 카운터','엄마가 밀린 청구서와 임대료 고지서를 펼친다.','현실적인 압박',['book-mother'],'Close-up of hands sorting unpaid bills, then stopping over the sale papers. No readable writing.'],
     ['먼지 속 책','오래된 책장','엄마가 책장을 정리하다 뒤쪽에 숨겨진 낡은 파란 책을 발견한다.','발견',['book-mother'],'Mother reaches behind dusty books and carefully pulls out a blue clothbound book; dust floats in daylight.'],
-    ['책 속 봉투','서점 창가','엄마가 책을 펼치자 안쪽에서 오래된 봉투가 떨어진다.','의문',['book-mother'],'A plain aged envelope slips from the book onto the table; mother reaches for it slowly. Close-up, gentle camera tilt.'],
+    ['책 속 봉투','서점 창가','엄마가 책을 펼치다 페이지 사이에 끼워진 오래된 봉투를 발견한다.','의문',['book-mother'],'The mother gently parts the pages of the open blue book, revealing an aged envelope tucked between them. She pauses and carefully lifts one corner. Slow close-up, natural hand movement.'],
     ['남편의 필체','서점 테이블','엄마가 봉투를 열고 남편이 남긴 편지를 발견한다.','충격',['book-mother'],'Mother unfolds an old handwritten letter; focus shifts from paper to her eyes. Writing remains unreadable.'],
     ['그의 약속','편지의 기억','남편이 딸에게 이 서점은 언제든 돌아올 수 있는 자리라고 남겼음을 엄마가 깨닫는다.','애틋함',['book-mother','book-father'],'Memory of the father leaving a letter inside the blue book, then gently closing it. Slow close-up.'],
     ['엄마의 눈물','서점 테이블','편지를 읽은 엄마가 오래 참았던 눈물을 흘린다.','그리움',['book-mother'],'One tear rolls down mother’s cheek as she holds the letter, small inhale, still camera.'],
@@ -64,7 +64,7 @@ export function makeBookstoreDaughterDemo() {
     '도현: 언젠가 이곳이 우리 아이의 집이 될 거야.',
     '내레이션: 하지만 현실은 기다려 주지 않았다.',
     '서연: 이 책이 아직 여기 있었네.',
-    '내레이션: 책장 뒤에서 오래된 봉투가 떨어졌다.',
+    '내레이션: 책 속에서 오래된 봉투를 발견했다.',
     '서연: 당신 글씨잖아...',
     '도현: 지윤아, 힘들 때는 언제든 이곳으로 돌아오렴.',
     '내레이션: 서연은 그제야 남편의 마음을 알았다.',
@@ -77,7 +77,7 @@ export function makeBookstoreDaughterDemo() {
     '내레이션: 두 사람은 서점의 불을 다시 켰다.',
     '지윤: 엄마, 오늘은 제가 문 열게요.'
   ];
-  const scenes=beats.map(([title,location,description,mood,cast,videoPrompt],i)=>({id:`book-s${i+1}`,title,location,description,mood,characters:cast,prompt:`Photorealistic Korean family drama, ${location}, ${description}, cinematic 16:9, consistent characters, no text`,videoPrompt:`Image-to-video. Use the supplied storyboard image as the first frame. 10 seconds, 16:9. Preserve character faces, clothes, setting, and lighting. Restrained realistic motion; no morphing, new people, new objects, text, logos, or subtitles. ${videoPrompt}`,voiceover:lines[i],durationSeconds:10,image:`/photos/book-${String(i+1).padStart(2,'0')}.png`,status:'AI 실사풍'}));
+  const scenes=beats.map(([title,location,description,mood,cast,videoPrompt],i)=>({id:`book-s${i+1}`,title,location,description,mood,characters:cast,prompt:`Photorealistic Korean family drama, ${location}, ${description}, cinematic 16:9, consistent characters, no text`,videoPrompt:`Image-to-video. Use the supplied storyboard image as the first frame. 10 seconds, 16:9. Preserve character faces, clothes, setting, and lighting. Restrained realistic motion; no morphing, new people, new objects, text, logos, or subtitles. ${videoPrompt}`,voiceover:lines[i],durationSeconds:10,image:i===6?'/photos/book-07-v2.png':`/photos/book-${String(i+1).padStart(2,'0')}.png`,status:'AI 실사풍'}));
   return {...project,synopsis:'서점을 팔아 엄마의 짐을 덜어 주려는 딸과 남편과의 추억이 담긴 서점을 지키려는 엄마. 오래된 책 속에서 발견한 아버지의 편지가 두 사람이 숨겨 온 진심을 드러낸다. 모녀는 매각 대신 함께 서점을 새롭게 열기로 한다.',characters,scenes};
 }
 export function makeDemoImage(project, scene, index=0) {

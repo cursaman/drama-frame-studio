@@ -56,7 +56,7 @@ async function route(req,res) {
       const name=path.basename(url.pathname); if (!/^[a-f0-9-]+\.png$/i.test(name)) return json(res,404,{error:'파일 없음'});
       const b=await fs.readFile(path.join(assetsDir,name)); res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'no-store'}); return res.end(b);
     }
-    if (req.method === 'GET' && /^\/photos\/(?:scene-0[1-6]|book-(?:0[1-9]|1[0-8]))\.png$/.test(url.pathname)) {
+    if (req.method === 'GET' && /^\/photos\/(?:scene-0[1-6]|book-(?:0[1-9]|1[0-8])|book-07-v2)\.png$/.test(url.pathname)) {
       const b=await fs.readFile(path.join(root,'public',url.pathname.slice(1))); res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'public, max-age=3600'}); return res.end(b);
     }
     if (req.method === 'GET' && ['/', '/app.js','/style.css','/demo.js','/kling-prompts-3min.txt'].includes(url.pathname)) {

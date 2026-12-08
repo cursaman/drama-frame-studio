@@ -39,10 +39,10 @@ Kling 프롬프트: Image-to-video. Use the supplied storyboard image as the fir
 대사·내레이션: 서연: 이 책이 아직 여기 있었네.
 
 SCENE 07 / 책 속 봉투 / 10초
-이미지: /photos/book-07.png
-장면: 엄마가 책을 펼치자 안쪽에서 오래된 봉투가 떨어진다.
-Kling 프롬프트: Image-to-video. Use the supplied storyboard image as the first frame. 10 seconds, 16:9. Preserve character faces, clothes, setting, and lighting. Restrained realistic motion; no morphing, new people, new objects, text, logos, or subtitles. A plain aged envelope slips from the book onto the table; mother reaches for it slowly. Close-up, gentle camera tilt.
-대사·내레이션: 내레이션: 책장 뒤에서 오래된 봉투가 떨어졌다.
+이미지: /photos/book-07-v2.png
+장면: 엄마가 책을 펼치다 페이지 사이에 끼워진 오래된 봉투를 발견한다.
+Kling 프롬프트: Image-to-video. Use the supplied storyboard image as the first frame. 10 seconds, 16:9. Preserve character faces, clothes, setting, and lighting. Restrained realistic motion; no morphing, new people, new objects, text, logos, or subtitles. The mother gently parts the pages of the open blue book, revealing an aged envelope tucked between them. She pauses and carefully lifts one corner. Slow close-up, natural hand movement.
+대사·내레이션: 내레이션: 책 속에서 오래된 봉투를 발견했다.
 
 SCENE 08 / 남편의 필체 / 10초
 이미지: /photos/book-08.png
